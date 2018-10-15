@@ -1,5 +1,7 @@
 In this article, we will discuss @RequestParam annotation to bind Servlet request parameters (that is, query parameters or form data) to a method argument in a controller.
 
+In this example, we will use a Java-based configuration that is we configure the Spring Dispatcher Servlet and spring beans configuration using all Java Code (no XML).
+
 Usually, we read the request parameter from the HTML form using HttpServletRequest object. let's look at below peice of code:
 ```java
 @RequestMapping("/processFormVersionTwo")	
@@ -337,7 +339,7 @@ public class DemoController {
 ```
 ## 3. Create Spring configuration - AppConfig.java
 
-Create a AppConfig class and annotated with @Configuration, @EnableWebMvc and @ComponentScan annotations as follows.
+Create an AppConfig class and annotated with @Configuration, @EnableWebMvc, and @ComponentScan annotations as follows.
 ```java
 package net.javaguides.springmvc.requestparam;
 
@@ -365,12 +367,16 @@ public class AppConfig {
     }
 }
 ```
-The @EnableWebMvc enables default Spring MVC configuration and provides the functionality equivalent to <mvc:annotation-driven/> element in XML based configuration.
+* The @Configuration is a class-level annotation indicating that an object is a source of bean definitions. 
 
-The @ComponentScan scans the stereotype annotations (@Controller, @Service etc...) in a package specified by basePackages attribute.
+* The @EnableWebMvc enables default Spring MVC configuration and provides the functionality equivalent to <mvc:annotation-driven/> element in XML based configuration.
+
+* The @ComponentScan scans the stereotype annotations (@Controller, @Service etc...) in a package specified by basePackages attribute.
 
 
 ## 4. Create Servlet container initialization - MySpringMvcDispatcherServletInitializer.java
+Let's configure Spring MVC Dispatcher Servlet and set up URL mappings to Spring MVC Dispatcher Servlet.
+
 Create a container initializer class by extending the AbstractAnnotationConfigDispatcherServletInitializer class as follows.
 ```java
 package net.javaguides.springmvc.requestparam;
