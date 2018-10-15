@@ -20,6 +20,7 @@ In this example, we will use a Java-based configuration that is we configure the
 7. Controller Class - HelloWorldController.java
 8. View - helloworld.jsp
 9. Build + Deploy + Run an application
+10. Demo
 
 ## 1. Create Maven Web Application
 We are using maven to create a maven web application either using maven command or directly from Eclipse IDE.
