@@ -1,4 +1,4 @@
-In this article, we will learn how to create a simple Hello World Spring MVC application using the Maven build tool and Eclipse IDE.
+In this article, we will learn how to create a simple Hello World Spring MVC application using Spring MVC 5 +, JSP, Maven build tool and Eclipse IDE.
 
 In this example, we will use a Java-based configuration that is we configure the Spring Dispatcher Servlet and spring beans configuration using all Java Code (no XML).
 
