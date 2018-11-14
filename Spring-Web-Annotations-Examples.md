@@ -1,32 +1,25 @@
-## @ControllerAdvice
-@ControllerAdvice annotation is a specialization of @Component. The classes annotated with @ControllerAdvice are auto-detected by classpath scanning. 
+In this tutorial, we’ll explore Spring Web annotations from the org.springframework.web.bind.annotation package.
 
-The use of @ControllerAdvice is advising all or selected controllers for @ExceptionHandler, @InitBinder, and @ModelAttribute. What we have to do is create a class annotated with @ControllerAdvice and create a required method which will be annotated with @ExceptionHandler for global exception handling, @InitBinder for global init binding and @ModelAttribute for global model attributes addition. Whenever a request comes to a controller and its method with @RequestMapping and if there is no locally defined @ExceptionHandler, @InitBinder and @ModelAttribute, the globally defined class annotated with @ControllerAdvice is served.
 
-Here’s a quick example of what that looks like:
+## @RequestBody Annotation
+Annotation indicating a method parameter should be bound to the body of the web request. The body of the request is passed through an HttpMessageConverter to resolve the method argument depending on the content type of the request. Optionally, automatic validation can be applied by annotating the argument with @Valid.
+
+First, let’s have a look at a Spring controller method: In the below example, the employee JSON object is converted into Java employee object using @RequestBody annotation.
+
+Here is sample code example,
 ```java
-@ControllerAdvice(basePackages = {"com.javaguides.springmvc.controller"} )
-public class GlobalControllerAdvice {
-	@InitBinder
-	public void dataBinding(WebDataBinder binder) {
-		SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-		dateFormat.setLenient(false);
-		binder.registerCustomEditor(Date.class, "dob", new CustomDateEditor(dateFormat, true));
-	}
-	@ModelAttribute
-        public void globalAttributes(Model model) {
-		model.addAttribute("msg", "Welcome to My World!");
-        }
-	@ExceptionHandler(FileNotFoundException.class)
-        public ModelAndView myError(Exception exception) {
-	    ModelAndView mav = new ModelAndView();
-	    mav.addObject("exception", exception);
-	    mav.setViewName("error");
-	    return mav;
-	}
-}
+@RestController
+@RequestMapping("/api/v1")
+public class EmployeeController {
+    @Autowired
+    private EmployeeRepository employeeRepository;
+    
+    @PostMapping("/employees")
+    public Employee createEmployee(@Valid @RequestBody Employee employee) {
+        return employeeRepository.save(employee);
+    }
 ```
-Read complete example at http://www.javaguides.net/2018/09/spring-boot-2-exception-handling-for-rest-apis.html
+Read more at http://www.javaguides.net/2018/11/spring-requestbody-and-responsebody-annotations.html
 
 ## @RequestMapping
 @RequestMapping annotation for mapping web requests onto methods in request-handling classes with flexible method signatures.
@@ -152,25 +145,36 @@ public @ResponseBody ResponseEntity<String> patch() {
 }
 ```
 
-## @RequestBody Annotation
-Annotation indicating a method parameter should be bound to the body of the web request. The body of the request is passed through an HttpMessageConverter to resolve the method argument depending on the content type of the request. Optionally, automatic validation can be applied by annotating the argument with @Valid.
+## @ControllerAdvice
+@ControllerAdvice annotation is a specialization of @Component. The classes annotated with @ControllerAdvice are auto-detected by classpath scanning. 
 
-First, let’s have a look at a Spring controller method: In the below example, the employee JSON object is converted into Java employee object using @RequestBody annotation.
+The use of @ControllerAdvice is advising all or selected controllers for @ExceptionHandler, @InitBinder, and @ModelAttribute. What we have to do is create a class annotated with @ControllerAdvice and create a required method which will be annotated with @ExceptionHandler for global exception handling, @InitBinder for global init binding and @ModelAttribute for global model attributes addition. Whenever a request comes to a controller and its method with @RequestMapping and if there is no locally defined @ExceptionHandler, @InitBinder and @ModelAttribute, the globally defined class annotated with @ControllerAdvice is served.
 
-Here is sample code example,
+Here’s a quick example of what that looks like:
 ```java
-@RestController
-@RequestMapping("/api/v1")
-public class EmployeeController {
-    @Autowired
-    private EmployeeRepository employeeRepository;
-    
-    @PostMapping("/employees")
-    public Employee createEmployee(@Valid @RequestBody Employee employee) {
-        return employeeRepository.save(employee);
-    }
+@ControllerAdvice(basePackages = {"com.javaguides.springmvc.controller"} )
+public class GlobalControllerAdvice {
+	@InitBinder
+	public void dataBinding(WebDataBinder binder) {
+		SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+		dateFormat.setLenient(false);
+		binder.registerCustomEditor(Date.class, "dob", new CustomDateEditor(dateFormat, true));
+	}
+	@ModelAttribute
+        public void globalAttributes(Model model) {
+		model.addAttribute("msg", "Welcome to My World!");
+        }
+	@ExceptionHandler(FileNotFoundException.class)
+        public ModelAndView myError(Exception exception) {
+	    ModelAndView mav = new ModelAndView();
+	    mav.addObject("exception", exception);
+	    mav.setViewName("error");
+	    return mav;
+	}
+}
 ```
-Read more at http://www.javaguides.net/2018/11/spring-requestbody-and-responsebody-annotations.html
+Read complete example at http://www.javaguides.net/2018/09/spring-boot-2-exception-handling-for-rest-apis.html
+
 
 ## @ResponseBody Annotation
 When you use the @ResponseBody annotation on a method, Spring converts the return value and writes it to the HTTP response automatically. Each method in the Controller class must be annotated with @ResponseBody.
