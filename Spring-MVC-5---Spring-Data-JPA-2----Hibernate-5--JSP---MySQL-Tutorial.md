@@ -222,7 +222,7 @@ Please note that the @EnableJpaRepositories annotation which enables usage of JP
 @EnableTransactionManagement annotation anables Spring's annotation-driven transaction management capability, similar to the support found in Spring's <tx:*> XML namespace.
 
 
-```
+```java
 package net.javaguides.springmvc.config;
 
 import java.util.Properties;
